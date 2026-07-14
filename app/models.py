@@ -13,6 +13,7 @@ class Student(Base):
     status = Column(String(50), nullable=False, default="ACTIVE")  # ACTIVE / INACTIVE
 
     registrations = relationship("Registration", back_populates="student")
+    workshops = relationship("Workshop", secondary="registrations", back_populates="students")
 
 class Workshop(Base):
     __tablename__ = "workshops"
@@ -25,6 +26,7 @@ class Workshop(Base):
     status = Column(String(50), nullable=False, default="OPEN")  # OPEN / CLOSED / FULL / CANCELLED
 
     registrations = relationship("Registration", back_populates="workshop")
+    students = relationship("Student", secondary="registrations", back_populates="workshops")
 
 class Registration(Base):
     __tablename__ = "registrations"
